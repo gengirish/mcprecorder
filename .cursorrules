@@ -1,0 +1,30 @@
+# MCPRecorder — BuildwithAiGiri MVP #6
+# VCR cassettes for MCP servers
+# Built by IntelliForge AI — https://www.intelliforge.tech/
+
+Stack: Python 3.11 / FastAPI / Typer / Pydantic / pytest plugin
+Entry: mcprecorder record my-cassette --target http://mcp-server
+Cassettes: ./cassettes/*.json — human-readable JSON, git-committable
+
+## Architecture
+- core/models.py       — Pydantic data models (MCPRequest, MCPResponse, Cassette, CassetteEntry)
+- core/config.py       — Settings via pydantic-settings + .env
+- mcprecorder/proxy.py — FastAPI proxy (record | replay | passthrough modes)
+- mcprecorder/cassette.py — Cassette I/O (load, save, find_match)
+- mcprecorder/matcher.py  — Standalone matching strategies (exact, fuzzy, method-only)
+- mcprecorder/recorder.py — RecorderSession context-manager for in-process use
+- mcprecorder/cli.py   — Typer CLI: record, replay, list, inspect, clean
+- pytest_plugin/plugin.py — mcp_cassette fixture
+
+## Conventions
+- All cassettes are JSON, human-readable, git-committable
+- Cassette files include "_recorded_by" tag for branding
+- Match strategies: exact (default) | fuzzy | method-only
+- Proxy default port: 7375
+- MCP endpoint pattern: POST /mcp/{path}
+
+## Pair with MCPForge (MVP #4)
+MCPForge generates MCP servers — MCPRecorder records and replays their calls in CI.
+
+## WhatsApp Community
+https://chat.whatsapp.com/LDqzLHYMlhg9GiO0yRrUOS?mode=gi_t

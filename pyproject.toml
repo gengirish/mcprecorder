@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcprecorder"
+version = "1.0.0"
+description = "VCR cassettes for MCP servers — record once, replay forever"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "IntelliForge AI", email = "hello@intelliforge.tech" }
+]
+keywords = ["mcp", "vcr", "testing", "cassette", "proxy", "ai", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Testing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.urls]
+Homepage = "https://www.intelliforge.tech/"
+Repository = "https://github.com/intelliforge-ai/mcprecorder"
+"WhatsApp Community" = "https://chat.whatsapp.com/LDqzLHYMlhg9GiO0yRrUOS?mode=gi_t"
+
+[project.scripts]
+mcprecorder = "mcprecorder.cli:app"
+
+[project.entry-points."pytest11"]
+mcprecorder = "pytest_plugin.plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcprecorder", "core", "pytest_plugin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
